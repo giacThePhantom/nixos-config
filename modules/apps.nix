@@ -54,6 +54,7 @@ in
         # entry runs `zoom` too.
         (lib.lowPrio pkgs.zoom-us)
         # Spotify comes from programs.spicetify (theme/apps.nix)
+        pkgs.telegram-desktop
       ];
 
       programs.mpv = {
