@@ -74,6 +74,10 @@ in
         settings.options.background = c.bg;
       };
 
+      programs.discord = {
+        enable = true;
+      };
+
       programs.zathura = {
         enable = true;
         options = {
