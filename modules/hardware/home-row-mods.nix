@@ -10,7 +10,14 @@
 # - held alone past the timeout it is the modifier, so Super+drag works.
 # The real modifier keys keep working as before.
 {
-  flake.modules.nixos.home-row-mods = {
+  flake.modules.nixos.home-row-mods = { pkgs, ... }: {
+    # Steam tags /dev/uinput uaccess: logind's ACL can land while the node is
+    # still 0600, freezing group:: at --- (MODE=0660 then only moves the ACL
+    # mask), and kanata, running in group uinput, cannot open it. A named
+    # group entry survives that.
+    services.udev.extraRules = ''
+      SUBSYSTEM=="misc", KERNEL=="uinput", RUN+="${pkgs.acl}/bin/setfacl -m g:uinput:rw $devnode"
+    '';
     services.kanata = {
       enable = true;
       # No devices listed: kanata finds every keyboard, also hot-plugged ones

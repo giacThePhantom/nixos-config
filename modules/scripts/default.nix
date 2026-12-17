@@ -125,6 +125,11 @@ in
           pkgs.procps
         ] { })
         (script "alert" [ pkgs.libnotify ] { })
+        # Started by the laptop feature (hardware/laptop.nix); warnings at %
+        (script "battery-watch" [ pkgs.libnotify ] {
+          LOW = 15;
+          CRITICAL = 5;
+        })
         (script "hpc-wait" [ pkgs.libnotify pkgs.openssh ] { })
         (script "cheat" [ pkgs.bat pkgs.fzf ] { CHEATSHEETS = "${cheatsheets}"; })
         (script "lf-preview" [
@@ -152,6 +157,9 @@ in
           CLIENT_ID = "406964657835-aq8lmia8j95dhl1a2bvharmfk3t1hgqj.apps.googleusercontent.com";
           CLIENT_SECRET = "kSmqreRr0qwBWJgbf5Y-PjSU";
         })
+        # gamescope itself comes from the system (gaming.nix), only there
+        # with the gaming feature
+        (script "game" [ river-tools pkgs.wlr-randr pkgs.jq ] { })
         (script "zoom" [ pkgs.gnused pkgs.bubblewrap ] { ZOOM = "${pkgs.zoom-us}/bin/zoom"; })
         (script "clipboard" [ pkgs.cliphist pkgs.rofi pkgs.wl-clipboard ] { })
         (script "record" [ pkgs.wf-recorder pkgs.slurp pkgs.libnotify river-tools ] {

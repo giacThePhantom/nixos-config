@@ -1,12 +1,13 @@
 # The palette for apps that draw their own UI instead of using GTK:
-# renCal, Telegram and Spotify.
+# renCal, Telegram, Discord and Spotify.
 { config, inputs, ... }:
 let
-  inherit (config) colors;
+  inherit (config) colors fonts;
 in
 {
   flake.modules.homeManager.theme =
     {
+      config,
       pkgs,
       lib,
       ...
@@ -180,6 +181,71 @@ in
             magick -size 1x1 xc:'#${c.bg}' background.png
             zip -q -X $out colors.tdesktop-theme background.png
           '';
+
+      # Discord (Vesktop, apps.nix) has no themes of its own: Vencord, built
+      # into Vesktop, loads its QuickCSS file, which sets Discord's colour
+      # variables to the palette (the current names and the older ones some
+      # screens still use). Translucent hover and selection tints stay
+      # Discord's. The splash screen while it starts is in the palette too.
+      programs.vesktop = lib.mkIf config.programs.vesktop.enable {
+        settings = {
+          splashTheming = true;
+          splashBackground = "#${c.bg}";
+          splashColor = "#${c.text}";
+        };
+        vencord.extraQuickCss = ''
+          :root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh {
+            --background-base-lowest: #${c.bgInput} !important;
+            --background-base-lower: #${c.bg} !important;
+            --background-base-low: #${c.bgCard} !important;
+            --background-surface-high: #${c.bgTertiary} !important;
+            --background-surface-higher: #${c.bgSecondary} !important;
+            --background-surface-highest: #${c.bgSecondary} !important;
+            --chat-background-default: #${c.bg} !important;
+            --input-background-default: #${c.bgInput} !important;
+            --modal-background: #${c.bgCard} !important;
+            --background-primary: #${c.bg} !important;
+            --background-secondary: #${c.bgCard} !important;
+            --background-secondary-alt: #${c.bgTertiary} !important;
+            --background-tertiary: #${c.bgInput} !important;
+            --background-floating: #${c.bgTertiary} !important;
+            --channeltextarea-background: #${c.bgCard} !important;
+
+            --text-strong: #${c.text} !important;
+            --text-default: #${c.text} !important;
+            --text-subtle: #${c.textSecondary} !important;
+            --text-muted: #${c.textMuted} !important;
+            --text-link: #${c.accentLight} !important;
+            --text-brand: #${c.accentLight} !important;
+            --text-normal: #${c.text} !important;
+            --header-primary: #${c.text} !important;
+            --header-secondary: #${c.textSecondary} !important;
+            --channels-default: #${c.textMuted} !important;
+            --interactive-normal: #${c.textSecondary} !important;
+            --interactive-hover: #${c.text} !important;
+            --interactive-active: #${c.text} !important;
+            --interactive-muted: #${c.textPlaceholder} !important;
+            --interactive-icon-default: #${c.textSecondary} !important;
+            --interactive-icon-hover: #${c.text} !important;
+            --interactive-icon-active: #${c.text} !important;
+
+            --brand-500: #${c.accent} !important;
+            --brand-560: #${c.accentHover} !important;
+            --brand-experiment: #${c.accent} !important;
+            --control-brand-foreground: #${c.accentLight} !important;
+            --control-primary-background-default: #${c.accent} !important;
+            --control-primary-background-hover: #${c.accentHover} !important;
+            --control-primary-text-default: #${c.text} !important;
+            --border-focus: #${c.accent} !important;
+            --border-subtle: #${c.borderHeavy}80 !important;
+            --border-normal: #${c.borderHeavy} !important;
+
+            --font-primary: "${fonts.ui}", sans-serif !important;
+            --font-display: "${fonts.ui}", sans-serif !important;
+            --font-code: "${fonts.mono}", monospace !important;
+          }
+        '';
+      };
 
       # Spotify, patched by Spicetify with a colour scheme from the palette
       programs.spicetify = {

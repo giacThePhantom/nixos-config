@@ -1,5 +1,5 @@
 # Laptops: power modes (Super+Space > System), battery in the system panel,
-# brightness keys, touchpad tap-to-click and natural scrolling. Add `laptop`
+# low-battery notifications, brightness keys, touchpad tap-to-click and natural scrolling. Add `laptop`
 # to both lists of a host that is a laptop. Lid closed = suspend, locked
 # first (river/autostart.nix), which is logind's default.
 { config, ... }:
@@ -33,14 +33,21 @@ in
         locked = brightnessKeys;
       };
 
-      # Before autostart.nix, whose reload pass stops early. Quoted: the
-      # patterns are river's, not the shell's.
-      wayland.windowManager.river.extraConfig = lib.mkBefore ''
-        for pad in '*Touchpad*' '*touchpad*' '*TouchPad*'; do
-          riverctl input "$pad" tap enabled
-          riverctl input "$pad" natural-scroll enabled
-          riverctl input "$pad" disable-while-typing enabled
-        done
-      '';
+      wayland.windowManager.river.extraConfig = lib.mkMerge [
+        # Before autostart.nix, whose reload pass stops early. Quoted: the
+        # patterns are river's, not the shell's.
+        (lib.mkBefore ''
+          for pad in '*Touchpad*' '*touchpad*' '*TouchPad*'; do
+            riverctl input "$pad" tap enabled
+            riverctl input "$pad" natural-scroll enabled
+            riverctl input "$pad" disable-while-typing enabled
+          done
+        '')
+        # After its session-start guard: notifications for a low battery and
+        # the charger (scripts/battery-watch.sh)
+        (lib.mkAfter ''
+          battery-watch &
+        '')
+      ];
     };
 }

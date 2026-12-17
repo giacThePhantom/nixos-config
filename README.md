@@ -97,7 +97,8 @@ modules/
                           home-row-mods.nix (kanata: modifiers on the home row)
   gaming.nix              Steam, Lutris, GameMode
   theme/                  console.nix (TTYs), gtk.nix (GTK/cursor/fonts),
-                          apps.nix (renCal, Spotify), boot.nix (Plymouth splash),
+                          apps.nix (renCal, Telegram, Discord, Spotify),
+                          boot.nix (Plymouth splash),
                           _wallpaper.nix, _branding/ (logo SVG, splash script)
   river/                  session.nix (river patched, greetd login), settings.nix
                           (look, input), keys.nix, rules.nix, autostart.nix,

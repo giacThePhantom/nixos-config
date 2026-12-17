@@ -78,6 +78,13 @@ in *Super + Space > System* (performance, balanced, power-saver), and tap to
 click and natural scrolling on the touchpad. Closing the lid suspends, and
 the screen is locked when you open it.
 
+The battery speaks up by itself: a notification when it drops to 15 %, an
+urgent one at 5 % that stays until you close it, and a short one when you
+plug the charger in or out (plugging in also clears the warnings). The
+levels are `LOW` and `CRITICAL` for `battery-watch` in
+`modules/scripts/default.nix`. In do-not-disturb mode (`Super + Ctrl + N`)
+they wait like every other notification.
+
 ## A new drive
 
 Extra drives are listed in `modules/hardware/storage.nix`, each mounted
