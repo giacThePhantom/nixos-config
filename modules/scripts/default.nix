@@ -21,7 +21,7 @@ in
     let
       river-tools = pkgs.callPackage ../river/_river-tools { };
 
-      # The caldir CLI that reads renCal's calendars (~/caldir), without the
+      # The caldir CLI that reads renCal's calendars (~/.local/share/caldir), without the
       # sync providers renCal already has (15 MB instead of 104 MB)
       caldir =
         let
@@ -82,13 +82,30 @@ in
     in
     {
       home.packages = [
-        river-tools # river-output, river-try, river-tags-watch
+        river-tools # river-output, river-try, river-tags-watch, river-outputs-watch
         (script "term" [ pkgs.foot ] { })
         (script "focus-dir" [ river-tools ] { })
         (script "move-dir" [ river-tools ] { })
-        (script "tag" [ riverctl river-tools pkgs.river-bnf ] { })
+        (script "tag" [ riverctl river-tools pkgs.river-bnf pkgs.gawk ] { })
         (script "scratchpad" [ riverctl pkgs.lswt pkgs.jq ] { SCRATCH_TAG = monitors.scratchTag; })
-        (script "dash" [ riverctl pkgs.eww pkgs.procps ] { PRIMARY_OUTPUT = monitors.primary.name; })
+        (script "dash" [ riverctl pkgs.eww pkgs.procps pkgs.gawk ] { })
+        (script "monitors"
+          [
+            riverctl
+            river-tools
+            pkgs.wlr-randr
+            pkgs.wl-mirror
+            pkgs.jq
+            pkgs.gawk
+            pkgs.util-linux # flock, setsid
+            pkgs.libnotify
+          ]
+          {
+            # settings.nix: layouts, presentation, scale
+            SETTINGS = "${pkgs.writeText "monitors.json" (builtins.toJSON settings.monitors)}";
+            MIRROR_TAG = monitors.mirrorTag;
+          }
+        )
         (script "dash-run" [ riverctl ] { })
         (script "dash-agenda" [ caldir pkgs.jq ] { })
         (script "dash-media" [ pkgs.playerctl pkgs.curl pkgs.jq ] { })
@@ -98,22 +115,15 @@ in
           MUTED = colors.textMuted;
           CHEATSHEETS = "${cheatsheets}";
         })
-        (script "tag-preview"
-          [
-            river-tools
-            riverctl
-            pkgs.eww
-            pkgs.jq
-            pkgs.gawk
-            pkgs.findutils
-            pkgs.procps
-          ]
-          {
-            MONITOR_TAGS = lib.concatMapStringsSep " " (
-              m: "${m.name}=${lib.concatMapStringsSep "," toString m.tags}"
-            ) monitors.all;
-          }
-        )
+        (script "tag-preview" [
+          river-tools
+          riverctl
+          pkgs.eww
+          pkgs.jq
+          pkgs.gawk
+          pkgs.findutils
+          pkgs.procps
+        ] { })
         (script "alert" [ pkgs.libnotify ] { })
         (script "hpc-wait" [ pkgs.libnotify pkgs.openssh ] { })
         (script "cheat" [ pkgs.bat pkgs.fzf ] { CHEATSHEETS = "${cheatsheets}"; })
@@ -132,6 +142,15 @@ in
         (script "vpn" [ ] {
           GPCLIENT = "${pkgs.gpclient}/bin/gpclient";
           VPN_PORTAL = settings.vpnPortal;
+        })
+        (script "mail-oauth" [ pkgs.python3 config.programs.gpg.package ] {
+          MUTT_OAUTH2 = "${config.programs.neomutt.package}/share/neomutt/oauth2/mutt_oauth2.py";
+          TOKEN_FILE = "${config.xdg.dataHome}/neomutt/oauth2-tokens";
+          MAIL_ADDRESS = settings.user.email;
+          # Thunderbird's own Google client (OAuth2Providers.sys.mjs in its
+          # omni.ja); public by design, as in every desktop mail client
+          CLIENT_ID = "406964657835-aq8lmia8j95dhl1a2bvharmfk3t1hgqj.apps.googleusercontent.com";
+          CLIENT_SECRET = "kSmqreRr0qwBWJgbf5Y-PjSU";
         })
         (script "zoom" [ pkgs.gnused pkgs.bubblewrap ] { ZOOM = "${pkgs.zoom-us}/bin/zoom"; })
         (script "clipboard" [ pkgs.cliphist pkgs.rofi pkgs.wl-clipboard ] { })
