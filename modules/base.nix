@@ -31,6 +31,14 @@ in
       console.useXkbConfig = true;
 
       services.printing.enable = true;
+      # Network printers announce themselves over mDNS (DNS-SD): Avahi finds
+      # them, cups-browsed (on by default with Avahi) adds a queue for each,
+      # and nssmdns resolves their .local names
+      services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true; # mDNS, UDP 5353
+      };
       # Firmware updates (BIOS, SSD, docks, mice...): `fwupdmgr update`
       services.fwupd.enable = true;
 

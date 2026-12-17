@@ -143,6 +143,15 @@ in
           GPCLIENT = "${pkgs.gpclient}/bin/gpclient";
           VPN_PORTAL = settings.vpnPortal;
         })
+        (script "mail-oauth" [ pkgs.python3 config.programs.gpg.package ] {
+          MUTT_OAUTH2 = "${config.programs.neomutt.package}/share/neomutt/oauth2/mutt_oauth2.py";
+          TOKEN_FILE = "${config.xdg.dataHome}/neomutt/oauth2-tokens";
+          MAIL_ADDRESS = settings.user.email;
+          # Thunderbird's own Google client (OAuth2Providers.sys.mjs in its
+          # omni.ja); public by design, as in every desktop mail client
+          CLIENT_ID = "406964657835-aq8lmia8j95dhl1a2bvharmfk3t1hgqj.apps.googleusercontent.com";
+          CLIENT_SECRET = "kSmqreRr0qwBWJgbf5Y-PjSU";
+        })
         (script "zoom" [ pkgs.gnused pkgs.bubblewrap ] { ZOOM = "${pkgs.zoom-us}/bin/zoom"; })
         (script "clipboard" [ pkgs.cliphist pkgs.rofi pkgs.wl-clipboard ] { })
         (script "record" [ pkgs.wf-recorder pkgs.slurp pkgs.libnotify river-tools ] {

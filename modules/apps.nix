@@ -95,6 +95,10 @@ in
         };
       };
 
+      programs.discord = {
+        enable = true;
+      };
+
       xdg = {
         enable = true;
         userDirs = {

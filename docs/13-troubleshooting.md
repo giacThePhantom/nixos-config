@@ -57,6 +57,12 @@ nix build .#nixosConfigurations.nixos.config.system.build.toplevel --no-link
 - **A Windows (NTFS) drive won't mount for writing**: Windows left it "in
   use" (Fast Startup). Turn Fast Startup off in Windows.
 
+- **A network printer doesn't show up**: printers on the same network
+  appear by themselves (Avahi and cups-browsed, `modules/base.nix`); check
+  with `lpstat -v`. Some networks (eduroam, guest Wi-Fi) block discovery:
+  add the printer by address with
+  `lpadmin -p NAME -E -v ipp://ADDRESS/ipp/print -m everywhere`, or through
+  the CUPS page at <http://localhost:631>.
 - **Bluetooth headphones connect but play nothing**: pick them as the output
   in the mixer (`Super + P`, *Output Devices*).
 - **The password window doesn't appear** for `Super + Shift + P`: run

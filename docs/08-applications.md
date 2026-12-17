@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Firefox | the web | `Super + B` |
 | Betterbird | email, also university and Gmail accounts (a fine-tuned Thunderbird) | launcher; email links |
+| NeoMutt | the same email in the terminal, [set up once](#neomutt) | launcher; `neomutt` |
 | renCal | calendar (Google, Microsoft, CalDAV) | launcher; events also in `Super + C` |
 | Spotify | music, in the system's colours | `Super + Shift + M` |
 | Telegram | chat, [in the system's colours](#telegram) | launcher; `Telegram` |
@@ -25,6 +26,30 @@ Betterbird keeps your mail and settings in `~/.config/thunderbird` (back
 that folder up to keep them) and comes with the system's updates, not its
 own. A Google account (your university one included) needs only its
 address: Betterbird recognises it and opens Google's own sign-in window.
+
+## NeoMutt
+
+NeoMutt is the same university mailbox in the terminal (*Super + Space >
+NeoMutt*, or `neomutt`), read straight from the server: nothing to sync.
+It signs in to Google as Thunderbird does, and keeps the login tokens in a
+file encrypted with your own GPG key. Once:
+
+1. Make a GPG key for your address, choosing a passphrase:
+   `gpg --quick-gen-key 'you@unitn.it' default default never`.
+2. Run `mail-oauth --authorize` and open the link it prints (in foot,
+   `Ctrl + Shift + O` picks links). Sign in with the university account;
+   the page then says it's done.
+
+From then on NeoMutt asks for the GPG passphrase, in a small dialog, at most
+once an hour. If Google ever logs you out, run `mail-oauth --authorize`
+again.
+
+The keys are vim's (`j`/`k`, `gg`/`G`, `/` to search); `B` shows or
+hides the folders, `Ctrl + J`/`Ctrl + K` move in them, `Ctrl + O` opens
+one; `m` writes, `r` replies, `?` lists every key. Gmail's folder names
+follow the account's language: if yours is in Italian, drafts and trash are
+`[Gmail]/Bozze` and `[Gmail]/Cestino`; change `postponed` and `trash` in
+`modules/mail.nix`.
 
 ## Telegram
 
