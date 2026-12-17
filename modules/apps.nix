@@ -76,8 +76,22 @@ in
         settings.options.background = c.bg;
       };
 
-      programs.discord = {
+      # Discord, as Vesktop: a Discord client with Vencord built in, which it
+      # downloads fresh itself. Vencord patched into the official client
+      # (pinned by nixpkgs) broke at startup whenever Discord changed its code;
+      # Vesktop also shares the screen with audio on Wayland. Its colours are in
+      # theme/apps.nix.
+      programs.vesktop = {
         enable = true;
+        # Vesktop rewrites the file when settings change in its window
+        mutableSettings = true;
+        settings = {
+          # No tray here: closing the window quits, as for every other app
+          tray = false;
+          minimizeToTray = false;
+          # Updates come with the system's
+          checkUpdates = false;
+        };
       };
 
       programs.zathura = {

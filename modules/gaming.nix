@@ -13,6 +13,15 @@
       # `gamemoderun %command%`; in Lutris, System options > Enable Feral GameMode
       programs.gamemode.enable = true;
 
+      # Gamescope, Valve's game compositor, run inside river: it holds the
+      # cursor in the game, where most Proton games let it slide onto the next
+      # monitor (taking the focus along). Steam launch option `game %command%`
+      # (scripts/game.sh) starts it at the monitor's size. Without capSysNice
+      # (raising its own priority): Steam runs games in a sandbox that forbids
+      # gaining capabilities, and gamescope then exits at once ("failed to
+      # inherit capabilities"), taking the game with it.
+      programs.gamescope.enable = true;
+
       # Lutris runs Windows games with its own GE-Proton/umu runtime, which it
       # downloads on first use into ~/.local/share/lutris
       environment.systemPackages = [ pkgs.lutris ];

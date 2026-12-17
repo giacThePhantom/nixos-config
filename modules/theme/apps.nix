@@ -182,15 +182,18 @@ in
             zip -q -X $out colors.tdesktop-theme background.png
           '';
 
-      # Discord has no themes of its own: Vencord, built into the official
-      # client, loads its QuickCSS file, which sets Discord's colour variables
-      # to the palette (the current names and the older ones some screens
-      # still use). Translucent hover and selection tints stay Discord's.
-      programs.discord.package = lib.mkIf config.programs.discord.enable (
-        pkgs.discord.override { withVencord = true; }
-      );
-      xdg.configFile."Vencord/settings/quickCss.css" = lib.mkIf config.programs.discord.enable {
-        text = ''
+      # Discord (Vesktop, apps.nix) has no themes of its own: Vencord, built
+      # into Vesktop, loads its QuickCSS file, which sets Discord's colour
+      # variables to the palette (the current names and the older ones some
+      # screens still use). Translucent hover and selection tints stay
+      # Discord's. The splash screen while it starts is in the palette too.
+      programs.vesktop = lib.mkIf config.programs.vesktop.enable {
+        settings = {
+          splashTheming = true;
+          splashBackground = "#${c.bg}";
+          splashColor = "#${c.text}";
+        };
+        vencord.extraQuickCss = ''
           :root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh {
             --background-base-lowest: #${c.bgInput} !important;
             --background-base-lower: #${c.bg} !important;

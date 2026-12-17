@@ -10,7 +10,7 @@
 | renCal | calendar (Google, Microsoft, CalDAV) | launcher; events also in `Super + C` |
 | Spotify | music, in the system's colours | `Super + Shift + M` |
 | Telegram | chat, [in the system's colours](#telegram) | launcher; `Telegram` |
-| Discord | chat and calls, in the system's colours (through Vencord, whose options are in Discord's settings) | launcher; `discord` |
+| Discord | chat and calls, as Vesktop: Discord with Vencord built in, in the system's colours (Vencord's options are in its settings) | launcher; `vesktop` |
 | mpv | video and audio files | opening a file |
 | imv | images | opening a file |
 | zathura | PDFs, with dark pages (`Ctrl + R`: original colours; `J/K` scroll, `/` search) | opening a file |
@@ -88,12 +88,46 @@ or run it once with `, name` (see [Projects](10-projects.md)).
 Steam and Lutris are installed. Both download what they need to run Windows
 games (Proton, Wine) the first time.
 
-- **Steam:** install and play. For a Windows-only game: *Properties >
-  Compatibility*, force a Proton version. Add `gamemoderun %command%` to a
-  game's launch options for a performance boost.
-- **EA, GOG, Battle.net games** go through Lutris: press `+` > *Search the
-  Lutris website for installers*, pick the store (e.g. **EA App**), log in,
-  and install your games from inside it.
+Two extras, both set per game:
+
+- **`game`** runs the game fullscreen inside gamescope, Valve's game
+  compositor, at the resolution of the monitor you start it from, and keeps
+  the mouse in the game. Use it when the mouse slides onto the other monitor
+  and the game loses focus (most Windows games through Proton). Focus the
+  monitor you want the game on before starting it.
+- **`gamemoderun`** is the performance boost (GameMode): while the game runs
+  the processor stays at full speed and the game goes before other programs.
+  It helps games that lean on the processor (strategy, simulation, stutter);
+  on the laptop it costs battery. `gamemoded -s` says whether it is active.
+
+### Steam
+
+1. Install the game and play.
+2. A Windows-only game: right-click it > *Properties > Compatibility*, and
+   force a Proton version.
+3. For the extras: right-click it > *Properties > General > Launch options*,
+   and type one of
+   - `game %command%`: the mouse stays in the game;
+   - `gamemoderun %command%`: the boost;
+   - `game gamemoderun %command%`: both.
+
+### Lutris
+
+EA, GOG and Battle.net games go through Lutris.
+
+1. Press `+` > *Search the Lutris website for installers*, pick the store
+   (e.g. **EA App**), log in, and install your games from inside it.
+2. For the extras: right-click a game > *Configure > System options* (or the
+   store itself, so that every game started from it gets them), with
+   *Advanced* switched on at the top of the window:
+   - the mouse stays in the game: *Command prefix*: `game`;
+   - the boost: switch on *Enable Feral GameMode*.
+
+If a game misbehaves with `game` (black screen, crash), remove it from that
+game's options; it plays as before, only with the mouse free to leave.
+
+### Also
+
 - **Keep games in your home folder** (or on another Linux-formatted drive),
   not on a Windows (NTFS) drive: Wine needs Linux file permissions.
 - **Games that use the Super key:** `Super + F11` sends every key to the
