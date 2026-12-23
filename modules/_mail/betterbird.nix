@@ -16,7 +16,7 @@
   wrapThunderbird,
 }:
 let
-  version = "153.6.0esr-bb12";
+  version = "153.9.0esr-bb15";
 
   # Updates come with the rest of the system, never from Betterbird itself
   policies = writeText "betterbird-policies.json" (
@@ -28,7 +28,7 @@ let
     inherit version;
     src = fetchurl {
       url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-${version}.en-US.linux-x86_64.tar.xz";
-      hash = "sha256-nYC2s0Jcl9k87qutPy3gxyLg/QVTHY0to0SVhqhV9B8=";
+      hash = "sha256-4ApGMELKvFsSlmlTkwKqX/ohtNEXBdNwnolZzXAPGW4=";
     };
 
     nativeBuildInputs = [
