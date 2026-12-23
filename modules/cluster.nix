@@ -29,6 +29,12 @@
           # Keep idle sessions from being dropped by firewalls
           ServerAliveInterval = 60;
           ServerAliveCountMax = 3;
+          # Servers rarely know foot's terminfo, and tmux, zellij, vim and
+          # less then fail ("missing or unsuitable terminal: foot"). foot
+          # speaks xterm, and ssh sends TERM itself (no AcceptEnv needed).
+          # A host in config.d/ can keep foot's with `SetEnv TERM=foot` after
+          # `infocmp -x foot | ssh HOST -- tic -x -`.
+          SetEnv.TERM = "xterm-256color";
         };
       };
 

@@ -71,6 +71,10 @@ Now `ssh hpc` logs you in. Type your password (or 2FA code) once: for the next
 10 minutes `ssh hpc`, `scp`, `rsync` and new terminals reuse that connection
 without asking again.
 
+Remote sessions report the terminal as `xterm-256color` rather than `foot`,
+because servers rarely have foot's terminal description. Without this,
+programs like tmux stop with "missing or unsuitable terminal: foot".
+
 **Cluster folders as local ones.**
 
 ```sh
